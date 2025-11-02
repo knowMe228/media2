@@ -1,0 +1,80 @@
+<?xml version="1.0" encoding="utf-8"?>
+<LinearLayout xmlns:android="http://schemas.android.com/apk/res/android"
+    android:layout_width="match_parent"
+    android:layout_height="match_parent"
+    android:orientation="vertical"
+    android:padding="16dp">
+
+    <!-- Student name -->
+    <TextView
+        android:id="@+id/studentName"
+        android:layout_width="wrap_content"
+        android:layout_height="wrap_content"
+        android:text="Пётр Марченков"
+        android:textSize="18sp"
+        android:textStyle="bold"
+        android:layout_marginBottom="16dp" />
+
+    <!-- RecyclerView for coffee list -->
+    <androidx.recyclerview.widget.RecyclerView
+        android:id="@+id/coffeeRecyclerView"
+        android:layout_width="match_parent"
+        android:layout_height="0dp"
+        android:layout_weight="1"
+        android:layout_marginBottom="16dp" />
+
+    <!-- TextView for displaying results -->
+    <TextView
+        android:id="@+id/resultTextView"
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:layout_marginBottom="16dp"
+        android:text="Results will appear here..."
+        android:textSize="14sp"
+        android:background="#f0f0f0"
+        android:padding="8dp" />
+
+    <!-- Buttons for different operations -->
+    <LinearLayout
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:orientation="vertical">
+
+        <Button
+            android:id="@+id/btnShowByPrice"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:text="By Price (Increasing)"
+            android:layout_marginBottom="4dp" />
+
+        <Button
+            android:id="@+id/btnShowByPackaging"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:text="By Packaging"
+            android:layout_marginBottom="4dp" />
+
+        <Button
+            android:id="@+id/btnShowByMassAndPrice"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:text="Mass &gt;= 150g, Price &lt;= 200rub"
+            android:layout_marginBottom="4dp" />
+
+        <Button
+            android:id="@+id/btnShowAlphabetically"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:text="Alphabetically"
+            android:layout_marginBottom="4dp" />
+
+        <Button
+            android:id="@+id/btnShowAll"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:text="Show All"
+            android:layout_marginBottom="4dp" />
+
+    </LinearLayout>
+
+</LinearLayout>
