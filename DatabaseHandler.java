@@ -244,10 +244,157 @@ public class DatabaseHandler extends SQLiteOpenHelper {
     public List<Coffee> searchByBrand(String brand) {
         List<Coffee> coffeeList = new ArrayList<Coffee>();
         String selectQuery = "SELECT * FROM " + TABLE_COFFEE + 
-                " WHERE " + KEY_BRAND + " LIKE '%" + brand + "%'";
+                " WHERE " + KEY_BRAND + " LIKE ?";
 
         SQLiteDatabase db = this.getWritableDatabase();
-        Cursor cursor = db.rawQuery(selectQuery, null);
+        Cursor cursor = db.rawQuery(selectQuery, new String[]{"%" + brand + "%"});
+
+        if (cursor.moveToFirst()) {
+            do {
+                Coffee coffee = new Coffee();
+                coffee.setId(cursor.getInt(0));
+                coffee.setBrand(cursor.getString(1));
+                coffee.setPackaging(cursor.getString(2));
+                coffee.setMass(cursor.getInt(3));
+                coffee.setPrice(cursor.getInt(4));
+
+                coffeeList.add(coffee);
+            } while (cursor.moveToNext());
+        }
+        
+        cursor.close();
+        db.close();
+        return coffeeList;
+    }
+
+    /**
+     * Dynamic search by packaging
+     */
+    public List<Coffee> searchByPackaging(String packaging) {
+        List<Coffee> coffeeList = new ArrayList<Coffee>();
+        String selectQuery = "SELECT * FROM " + TABLE_COFFEE + 
+                " WHERE " + KEY_PACKAGING + " LIKE ?";
+
+        SQLiteDatabase db = this.getWritableDatabase();
+        Cursor cursor = db.rawQuery(selectQuery, new String[]{"%" + packaging + "%"});
+
+        if (cursor.moveToFirst()) {
+            do {
+                Coffee coffee = new Coffee();
+                coffee.setId(cursor.getInt(0));
+                coffee.setBrand(cursor.getString(1));
+                coffee.setPackaging(cursor.getString(2));
+                coffee.setMass(cursor.getInt(3));
+                coffee.setPrice(cursor.getInt(4));
+
+                coffeeList.add(coffee);
+            } while (cursor.moveToNext());
+        }
+        
+        cursor.close();
+        db.close();
+        return coffeeList;
+    }
+
+    /**
+     * Dynamic search by mass range
+     */
+    public List<Coffee> searchByMass(int minMass, int maxMass) {
+        List<Coffee> coffeeList = new ArrayList<Coffee>();
+        String selectQuery = "SELECT * FROM " + TABLE_COFFEE + 
+                " WHERE " + KEY_MASS + " BETWEEN ? AND ?";
+
+        SQLiteDatabase db = this.getWritableDatabase();
+        Cursor cursor = db.rawQuery(selectQuery, new String[]{String.valueOf(minMass), String.valueOf(maxMass)});
+
+        if (cursor.moveToFirst()) {
+            do {
+                Coffee coffee = new Coffee();
+                coffee.setId(cursor.getInt(0));
+                coffee.setBrand(cursor.getString(1));
+                coffee.setPackaging(cursor.getString(2));
+                coffee.setMass(cursor.getInt(3));
+                coffee.setPrice(cursor.getInt(4));
+
+                coffeeList.add(coffee);
+            } while (cursor.moveToNext());
+        }
+        
+        cursor.close();
+        db.close();
+        return coffeeList;
+    }
+
+    /**
+     * Dynamic search by price range
+     */
+    public List<Coffee> searchByPrice(int minPrice, int maxPrice) {
+        List<Coffee> coffeeList = new ArrayList<Coffee>();
+        String selectQuery = "SELECT * FROM " + TABLE_COFFEE + 
+                " WHERE " + KEY_PRICE + " BETWEEN ? AND ?";
+
+        SQLiteDatabase db = this.getWritableDatabase();
+        Cursor cursor = db.rawQuery(selectQuery, new String[]{String.valueOf(minPrice), String.valueOf(maxPrice)});
+
+        if (cursor.moveToFirst()) {
+            do {
+                Coffee coffee = new Coffee();
+                coffee.setId(cursor.getInt(0));
+                coffee.setBrand(cursor.getString(1));
+                coffee.setPackaging(cursor.getString(2));
+                coffee.setMass(cursor.getInt(3));
+                coffee.setPrice(cursor.getInt(4));
+
+                coffeeList.add(coffee);
+            } while (cursor.moveToNext());
+        }
+        
+        cursor.close();
+        db.close();
+        return coffeeList;
+    }
+
+    /**
+     * Dynamic search by all fields
+     */
+    public List<Coffee> searchCoffees(String brand, String packaging, Integer minMass, Integer maxMass, Integer minPrice, Integer maxPrice) {
+        List<Coffee> coffeeList = new ArrayList<Coffee>();
+        
+        StringBuilder selectQuery = new StringBuilder("SELECT * FROM " + TABLE_COFFEE + " WHERE 1=1");
+        List<String> args = new ArrayList<>();
+        
+        if (brand != null && !brand.isEmpty()) {
+            selectQuery.append(" AND ").append(KEY_BRAND).append(" LIKE ?");
+            args.add("%" + brand + "%");
+        }
+        
+        if (packaging != null && !packaging.isEmpty()) {
+            selectQuery.append(" AND ").append(KEY_PACKAGING).append(" LIKE ?");
+            args.add("%" + packaging + "%");
+        }
+        
+        if (minMass != null) {
+            selectQuery.append(" AND ").append(KEY_MASS).append(" >= ?");
+            args.add(String.valueOf(minMass));
+        }
+        
+        if (maxMass != null) {
+            selectQuery.append(" AND ").append(KEY_MASS).append(" <= ?");
+            args.add(String.valueOf(maxMass));
+        }
+        
+        if (minPrice != null) {
+            selectQuery.append(" AND ").append(KEY_PRICE).append(" >= ?");
+            args.add(String.valueOf(minPrice));
+        }
+        
+        if (maxPrice != null) {
+            selectQuery.append(" AND ").append(KEY_PRICE).append(" <= ?");
+            args.add(String.valueOf(maxPrice));
+        }
+
+        SQLiteDatabase db = this.getWritableDatabase();
+        Cursor cursor = db.rawQuery(selectQuery.toString(), args.toArray(new String[0]));
 
         if (cursor.moveToFirst()) {
             do {

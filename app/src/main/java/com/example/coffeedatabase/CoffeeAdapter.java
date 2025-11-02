@@ -27,7 +27,7 @@ public class CoffeeAdapter extends RecyclerView.Adapter<CoffeeAdapter.CoffeeView
     @Override
     public void onBindViewHolder(@NonNull CoffeeViewHolder holder, int position) {
         Coffee coffee = coffeeList.get(position);
-        holder.brandTextView.setText(coffee.getBrand());
+        holder.brandTextView.setText("ID: " + coffee.getId() + " - " + coffee.getBrand());
         holder.detailsTextView.setText(coffee.getPackaging() + ", " + 
                 coffee.getMass() + "g, " + coffee.getPrice() + " rub");
     }
